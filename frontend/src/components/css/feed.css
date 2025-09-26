@@ -1,0 +1,249 @@
+/* feed.css */
+
+/* Page container (middle feed + sidebar) */
+.container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  gap: 5rem;
+  box-sizing: border-box;
+  padding: 2rem 8rem;
+}
+
+/* Middle feed */
+.post-content {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  padding-right: 10px;
+  scrollbar-width: none;
+}
+
+/* Upper content (stories + create story) */
+.upper-content {
+  /* background-color: red; */
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+
+/* Scrollbar for stories */
+.upper-content::-webkit-scrollbar {
+  height: 0; 
+}
+.upper-content::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+/* Create story button */
+.create-story{
+  width: 10rem;
+  height: 13rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 3px solid #DC84F3;
+  border-style: dashed;
+  cursor: pointer;
+  font-weight: 500;
+}
+.create-story-btn {
+  width: 6rem;
+  height: 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background-color: #AA60C8;
+  border-radius: 50%;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+.create-story-btn:hover {
+  background-color: #155dc1;
+}
+.stories-bar{
+  display: flex;
+  gap: 1rem;
+  scrollbar-width: none;
+}
+.stories-bar::-webkit-scrollbar{
+  display: none; 
+}
+/* Stories card */
+.story-card {
+  width: 10rem;
+  height: 13rem;
+  background: linear-gradient(135deg, #EBEAFF 0%, #AA60C8 100%);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  flex-shrink: 0;
+}
+.story-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.story-header img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.hr{
+  color: rgb(216, 214, 214);
+}
+.username{
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(100, 99, 99);
+}
+.story-content {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.story-date {
+  font-size: 12px;
+  color: gray;
+  margin-top: 4px;
+}
+/* Single post */
+.single-post {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap:0.5rem;
+  
+}
+.user_intro {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.user-logo img {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.user-info h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: bold;
+  color: rgb(65, 64, 64);
+}
+.user-info span {
+  font-size: 12px;
+  color: gray;
+}
+.user_content {
+  margin: 10px 0;
+  
+  font-size: 14px;
+}
+.post-img img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+/* Feedback (like, comment, share) */
+.feedback {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.feedback div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: rgb(91, 91, 91);
+}
+.feedback div:hover {
+  color: #1877f2;
+}
+
+/* Sidebar (right side) */
+.sidebar {
+  flex: 1;
+  flex-direction: column;
+  
+  border-radius: 10px;
+  
+  height: fit-content;
+  overflow-y: auto;
+  display: flex;
+  gap: 1rem;
+}
+
+.sponsored{
+background: #fff;
+ box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+padding: 1rem;
+border-radius: 1rem;
+
+img{
+  border-radius: 1rem;
+}
+h1{
+  font-size: 15px;
+  margin-bottom: 0.4rem;
+}
+p{
+  font-size: 10px;
+}
+}
+.message-div{
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(165, 42, 42, 0.4);
+  padding: 1rem;
+  border-radius: 1rem;
+  overflow-y: auto;
+  max-height: 300px;
+
+  h1{
+    font-weight: 500;
+  }
+}
+
+/* Responsive design */
+@media screen and (max-width: 992px) {
+  .container {
+    flex-direction: column;
+    padding: 10px;
+  }
+  .sidebar {
+    width: 100%;
+    order: 2;
+  }
+  .post-content {
+    order: 1;
+    padding-right: 0;
+  }
+  .user-logo img {
+    width: 40px;
+    height: 40px;
+  }
+}
